@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: sclshi
+    repo: https://github.com/werkinsjill-cpu/Ai-Grader
+    branch: schlshi-branding
+    runtime: node
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: unzip -oq Jewshi-2.0.0.zip && cd jewshi && npm ci --include=dev && npm run build
+    startCommand: cd jewshi && npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_REMOTE_DB
+        value: "1"
+      - key: MEDIA_STORAGE
+        value: database
+      - key: CLIENT_URL
+        value: https://sclshi.onrender.com
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
+      - key: POPUP_TAB_PASSWORD
+        sync: false
+      - key: APPS_SCRIPT_URL
+        sync: false
+      - key: MAIL_BRIDGE_SECRET
+        sync: false
